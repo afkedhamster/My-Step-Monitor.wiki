@@ -17,5 +17,5 @@ The pivotal module is the monitoring module, which equips with a six-axis sensor
  -  Precision: The six-axis sensor MPU6050 is equipped with a serial clock signal pin, enabling real-time motion sensing. With its embedded gyroscope and acceleration sensors, angular velocity and acceleration along the x, y, and z directions are able to be calculated.
  - Powerful: Additionally, the MPU6050 integrates a thermometer and a digital motion processor. The collected data is stored in the internal registers and can be conveniently accessed through the serial data portal.
  - Realtime: Working frequencies of the gyroscope and acceleration sensor reaches a maximum of 8,000 Hz and 1,000 Hz respectively, contributing to relatively low latency and facilitating a real-time monitoring and ensuring an accurate processing of motion-related information.
-### Internal Logic: If any such changes are detected during monitoring, the device promptly dispatches message to the output module, which autonomously allocates tasks to the display unit and alarm unit based on the received message. 
-This coordination realizes the functionality of continuous posture changing detection and fall alarms.
+### Internal Logic: 
+- If any such changes are detected during monitoring, the device promptly dispatches message to the output module, which autonomously allocates tasks to the display unit and alarm unit based on the received message. This coordination realizes the functionality of continuous posture changing detection and fall alarms.
