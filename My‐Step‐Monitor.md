@@ -1,7 +1,4 @@
 
-#Report
-
-
 ## Background
 
 According to the World Health Organization (WHO), falling is one of the significant global public health concerns. It is estimated that around 646,000 fatal falls occur worldwide each year, making it the second leading cause of unintentional injury death. 
