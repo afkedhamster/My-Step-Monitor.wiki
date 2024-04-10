@@ -1,8 +1,8 @@
 
-Report
+#Report
 
 
-# Background
+## Background
 
 According to the World Health Organization (WHO), falling is one of the significant global public health concerns. It is estimated that around 646,000 fatal falls occur worldwide each year, making it the second leading cause of unintentional injury death. 
 
@@ -11,12 +11,12 @@ Furthermore, falls often lead to functional dependencies among the elderly popul
 These situations arise the urgent need of effective fall prevention measures for the health of individuals, particularly the elderly.
 
 
-# Introduction
+## Introduction
 
 
 
 
-# Components
+## Components
 
 The entire device comprises four modules: Monitoring, Transmission, Processing, and Output.
 
@@ -28,7 +28,7 @@ If any such changes are detected during monitoring, the device promptly dispatch
 This coordination realizes the functionality of continuous posture changing detection and fall alarms.
 
 
-# Structure
+## Structure
 
 1. Monitoring Module:
 (1) Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:
@@ -60,7 +60,7 @@ Display the current human body posture.
 Alarm when falling occurs.
 
 
-# Internal Logic
+## Internal Logic
 
 1. Processing Steps
 S1, receive the angular velocity and acceleration obtained by the six-axis sensor, and the pressure data obtained by the pressure sensor;
