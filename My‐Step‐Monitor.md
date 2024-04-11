@@ -54,7 +54,7 @@ Raspberry PI, electrically connected with transmission module, used to integrate
 2) Conversion: Converts angular velocity data into degrees per second (deg/s), acceleration data into gravity (G), and pressure data into kilogram (kg).
 3) Judgment: Based on the acquired angular velocity, acceleration, and pressure data, estimates the body's posture, including walking, standing, sitting, and lying states.
 
-4. Output Module: electrical connected with the processing module, to respond on the command of the processing module.\
+4. Output Module: electrical connected with the processing module, to respond on the command of the processing module.
 1) Display Unit:\
 Display the current human body posture.
 2) Alarm Unit:\
