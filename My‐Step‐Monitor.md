@@ -32,32 +32,32 @@ This coordination realizes the functionality of continuous posture changing dete
 1. Monitoring Module:
 
 1) Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:\
-Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.\
-Acceleration Sensor: Tracks the body's acceleration in the x, y, and z directions.\
+* Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.\
+* Acceleration Sensor: Tracks the body's acceleration in the x, y, and z directions.\
 output data including angular velocity and acceleration.\
 electrically connected to the transmission module, to transmit the angular velocity and acceleration data to the processing module in real time.
 
 2) Pressure Sensor, positioned at least on the soles of the human feet, the pressure sensor includes:\
-C25A: Outputs an analog signal representing pressure.\
-ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.\
+* C25A: Outputs an analog signal representing pressure.\
+* ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.\
 The C25A is connected to ADS1115, while ADS1115 connected to the transmission module, to transmit the pressure data to the processing module in real time.
 
 2. Transmission Module:\
-Communication Port\
-and/or\
-Communication Unit:\
+* Communication Port
+and/or
+* Communication Unit:\
 Bluetooth unit for receiving data sent by six-axis sensors and pressure sensors.
 
 3. Processing Module:\
 Raspberry PI, electrically connected with transmission module, used to integrate data, transform data, and estimate according to data.
-1) Integration: Stores collected data.
-2) Conversion: Converts angular velocity data into degrees per second (deg/s), acceleration data into gravity (G), and pressure data into kilogram (kg).
-3) Judgment: Based on the acquired angular velocity, acceleration, and pressure data, estimates the body's posture, including walking, standing, sitting, and lying states.
+* Integration: Stores collected data.
+* Conversion: Converts angular velocity data into degrees per second (deg/s), acceleration data into gravity (G), and pressure data into kilogram (kg).
+* Judgment: Based on the acquired angular velocity, acceleration, and pressure data, estimates the body's posture, including walking, standing, sitting, and lying states.
 
 4. Output Module: electrical connected with the processing module, to respond on the command of the processing module.\
-1) Display Unit:\
+* Display Unit:\
 Display the current human body posture.
-2) Alarm Unit:\
+* Alarm Unit:\
 Alarm when falling occurs.
 
 
@@ -77,24 +77,24 @@ Alarm when falling occurs.
 ## Judgment Conditions
 1. Walking States:
 The user can be estimated to be walking, according to the following conditions occur simultaneously:
-1) acceleration data in at least one direction exceed the threshold;
-2) both pressure data change for more than 40% of the threshold within 1 second.
+* acceleration data in at least one direction exceed the threshold;
+* both pressure data change for more than 40% of the threshold within 1 second.
 2. Standing States:
 The user can be estimated to be standing, according to the following conditions occur simultaneously:
-1) the acceleration data approaches 0;
-2) both pressure data exceed the threshold.
+* the acceleration data approaches 0;
+* both pressure data exceed the threshold.
 3. Sitting States:
 The user can be estimated to be sitting, according to the following conditions occur simultaneously:
-1) the acceleration data approaches 0;
-2) at least one pressure sensor indicates less than 50% of the threshold.
+* the acceleration data approaches 0;
+* at least one pressure sensor indicates less than 50% of the threshold.
 4. Lying States:
-1) the acceleration data approaches 0;
-2) both pressure sensor indicates less than 20% of the threshold.
+* the acceleration data approaches 0;
+* both pressure sensor indicates less than 20% of the threshold.
 5. Falling:
 The user can be estimated to fall, according to at least two of the following conditions occur simultaneously:
-1) At least one pressure data exceeds the threshold value;
-2) The acceleration data in at least two directions exceeds the threshold value;
-3) at least two directions of angular velocity data produce more than 80% changes, including but not limited to fluctuations, rise or fall;
+* At least one pressure data exceeds the threshold value;
+* The acceleration data in at least two directions exceeds the threshold value;
+* at least two directions of angular velocity data produce more than 80% changes, including but not limited to fluctuations, rise or fall;
 In the case of judging the user falls, the output module will alarm.
 
 ## Threshold Value
