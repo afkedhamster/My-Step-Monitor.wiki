@@ -39,7 +39,7 @@ electrically connected to the transmission module, to transmit the angular veloc
 
 2) Pressure Sensor, positioned at least on the soles of the human feet, the pressure sensor includes:\
 C25A: Outputs an analog signal representing pressure.\
-ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.\
+ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.
 The C25A is connected to ADS1115, while ADS1115 connected to the transmission module, to transmit the pressure data to the processing module in real time.
 
 2. Transmission Module:\
