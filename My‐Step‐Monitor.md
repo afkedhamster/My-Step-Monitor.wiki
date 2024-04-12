@@ -5,6 +5,8 @@ According to the World Health Organization (WHO), falling is one of the signific
 
 Furthermore, falls often lead to functional dependencies among the elderly population. The WHO Global Report on Falls Prevention in Older Age (2008) highlights that approximately 28–35% of individuals aged 65 and over experience falls each year, while this figure increases to 32–42% for those over 70 years of age. 
 
+If they miss the best time for treatment, it will cause immeasurable consequences, and even make them have a psychological shadow and never want to stand up again.
+
 
 # Introduction
 
@@ -34,8 +36,8 @@ This coordination realizes the functionality of continuous posture changing dete
 1) Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:\
 * Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.\
 * Acceleration Sensor: Tracks the body's acceleration in the x, y, and z directions.\
-output data including angular velocity and acceleration.\
-electrically connected to the transmission module, to transmit the angular velocity and acceleration data to the processing module in real time.
+Output data including angular velocity and acceleration.\
+Electrically connected to the transmission module, to transmit the angular velocity and acceleration data to the processing module in real time.
 
 2) Pressure Sensor, positioned at least on the soles of the human feet, the pressure sensor includes:\
 * C25A: Outputs an analog signal representing pressure.\
@@ -88,13 +90,15 @@ The user can be estimated to be sitting, according to the following conditions o
 * the acceleration data approaches 0;
 * at least one pressure sensor indicates less than 50% of the threshold.
 4. Lying States:
-* the acceleration data approaches 0;
-* both pressure sensor indicates less than 20% of the threshold.
+The user can be estimated to be lying, according to the following conditions occur simultaneously:
+* The pressure of the sole is reduced and at least less than 1/5 of the body weight;
+* In a certain period of time, the angular velocity data in at least two directions changes by more than 80%;
+* The acceleration data is less than the threshold.
 5. Falling:
 The user can be estimated to fall, according to at least two of the following conditions occur simultaneously:
 * At least one pressure data exceeds the threshold value;
 * The acceleration data in at least two directions exceeds the threshold value;
-* at least two directions of angular velocity data produce more than 80% changes, including but not limited to fluctuations, rise or fall;
+* At least two directions of angular velocity data produce more than 80% changes, including but not limited to fluctuations, rise or fall;
 In the case of judging the user falls, the output module will alarm.
 
 ## Threshold Value
