@@ -31,7 +31,7 @@ This coordination realizes the functionality of continuous posture changing dete
 
 # Structure
 
-## Monitoring Module:
+## Monitoring Module
 
 1) Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:
 * Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.
@@ -44,19 +44,20 @@ Electrically connected to the transmission module, to transmit the angular veloc
 * ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.
 The C25A is connected to ADS1115, while ADS1115 connected to the transmission module, to transmit the pressure data to the processing module in real time.
 
-## Transmission Module:
+## Transmission Module
 * Communication Port:
 and/or
 * Communication Unit:
 Bluetooth unit for receiving data sent by six-axis sensors and pressure sensors.
 
-## Processing Module:
+## Processing Module
 Raspberry PI, electrically connected with transmission module, used to integrate data, transform data, and estimate according to data.
 * Integration: Stores collected data.
 * Conversion: Converts angular velocity data into degrees per second (deg/s), acceleration data into gravity (G), and pressure data into kilogram (kg).
 * Judgment: Based on the acquired angular velocity, acceleration, and pressure data, estimates the body's posture, including walking, standing, sitting, and lying states.
 
-## Output Module: electrical connected with the processing module, to respond on the command of the processing module.
+## Output Module
+Electrical connected with the processing module, to respond on the command of the processing module.
 * Display Unit:
 Display the current human body posture.
 * Alarm Unit:
