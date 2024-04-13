@@ -8,9 +8,8 @@
 ## Hardware Testing
 ## Video of Final Product
 # Software Development
-## Outline of Software
-### Signal Acquisition 
-### Signal Processcing
-### Judgmnet Section
-### Response Section
-### Communication
+## Signal Acquisition 
+## Signal Processcing
+## Judgment Section
+## Response Section
+## Communication
