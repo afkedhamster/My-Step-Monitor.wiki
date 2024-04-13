@@ -102,6 +102,7 @@ The user can be estimated to fall, according to at least two of the following co
 * At least two directions of angular velocity data produce more than 80% changes, including but not limited to fluctuations, rise or fall;
 In the case of judging the user falls, the output module will alarm.
 6. Dynamic processes:
+The user can be estimated to be doing simultaneous detecting from previous and current posture:
 * In addition to the measurement of the above movements, the product also incorporates the monitoring of dynamic processes. For example, when a user 
   falls, if our product detects that the user has stood up in the follow-up detection, the buzzer will stop sounding an alarm, and if the user is still 
   sitting or lying down after detecting the fall, the alarm will continue to sound. 
