@@ -3,7 +3,7 @@ Follow the instructions here to duplicate a My-Step-Monitor on your own RPi!
 - Install CMake and PIGPIO library on you RPi by entering the following codes in Terminal:
 ```
 // Installing CMake
-sudo apt-get install make 
+sudo apt-get install cmake 
 
 // Installing PIGPIO library
 wget https://github.com/joan2937/pigpio/archive/master.zip
