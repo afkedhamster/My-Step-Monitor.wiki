@@ -46,3 +46,6 @@ Main function mainly creates four threads and performs corresponding tasks, and 
 Then, create judgment session in the main function
 ## Response Section
 ## Communication
+* Create class called `IPC`, which is used for Inter-Process Communication (IPC). It uses the System V message queue, an inter-process communication mechanism in Unix and Unix-like systems such as Linux. It allow data to be passed between different processes through message queues.
+* Modify codes for MPU6050 and pressure sensor module to test, to realize this function, essentially reads a measurement from a device, sends the measurement to a message queue, and displays the measurement on the console.
+* Defines a function called `Receive_Send`, which is a member function of the `Judgment` class. The main task of this function is to receive data from two message queues (MPU6050 and pressure sensor module), perform some processing, call the `posEstimation` method to estimate the position and store the estimation result in `posChange`. Displays this result on the console. Then send the processing results to the third message queue.
