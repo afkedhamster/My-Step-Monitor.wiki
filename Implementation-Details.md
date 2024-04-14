@@ -33,7 +33,7 @@ After obtaining raw data from sensors, we need further process the data to be mo
 
 After completing the above two sets of programs, we will connect the physical object with the Raspberry Pi, test the implementation of the function, and modify the code. Finally, wrap the device, including LCD and buzzer, simplying code structure.
 ## Idea of Main Function
- 
+Briefly, set up four threads, the first two of which call their corresponding main functions, are responsible for sensor readings and send signals to the message queue. The third is the verdict thread, which receives the message queue, makes a verdict according to the main program, and sends the numeric value. The fourth thread reads the value, calls the callback function, and responds.
 ### Threads Design
 In C++, multithreading allows concurrent execution of different parts of a program, making efficient use of the CPU. Threads are lightweight processes within a single process. 
 Main function mainly creates four threads and performs corresponding tasks, and then waits for all threads to complete.
@@ -47,7 +47,7 @@ Then, create judgment session in the main function
 ## Response Section
 ## Communication
 * Create class called `IPC`, which is used for Inter-Process Communication (IPC). It uses the System V message queue, an inter-process communication mechanism in Unix and Unix-like systems such as Linux. It allow data to be passed between different processes through message queues.
-* Modify codes for MPU6050 and pressure sensor module to test, to realize this function, essentially reads a measurement from a device, sends the measurement to a message queue, and displays the measurement on the console.
+* Modify codes for MPU6050 and pressure sensor module to test, to realize this function, essentially reads a measurement from a device, sends the measurement to a message queue, and displays the measurement on the console. 
 * Define a function called `Receive_Send`, which is a member function of the `Judgment` class. The main task of this function is to receive data from two message queues (MPU6050 and pressure sensor module), perform some processing, call the `posEstimation` method to estimate the position and store the estimation result in `posChange`. Displays this result on the console. Then send the processing results to the third message queue.
 * Define a function called `Read`, which is a member function of the `Response` class. The main task of this function is to receive data from a message queue. If the reception is successful and the message type is correct, the data in the message is converted into a value of the `POS_CHANGE` enumeration type and stored in `posChange`. Then, call the `trigger_buzz_lcd` method, passing in `posChange` as a parameter. This method will control the buzzer to sound different sounds based on the value of `posChange`, and display the corresponding message on the LCD display.
 
