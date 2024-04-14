@@ -27,7 +27,16 @@ After obtaining raw data from sensors, we need further process the data to be mo
 * For MPU6050, we need convert the raw data to practical data `convertAccel(int16_t raw)` `convertGyro(int16_t raw)` These two methods are used to convert raw acceleration and gyroscope data into actual acceleration (unit: g) and angular velocity (unit: degrees/second). `return raw / 16384.0; // +-2g` `return raw / 131.0; // +-250` The raw data are 16-bit signed integers, converted by dividing by a specific value (16384 for acceleration, 131 for gyroscope).
 * For pressure sensor, from the output, we intend to observe both the pressure value and the voltage value. First, check whether the read data is greater than 32768 `ret0 = ret0 > 32768 ? 0 : ret0;`. If so, set the data to 0. This is because the ADS1115 is a 16-bit analog-to-digital converter, so its data range is -32768 to 32767. Next, convert the read data into voltage `double ret_v0 = (ret0*2.048)/32768;`. This is accomplished by multiplying the data by the voltage range (2.048V) and then dividing by 32768. This will give you a floating point number representing the voltage.
 
-After completing the above two sets of programs, we will connect the physical object with the Raspberry Pi, test the implementation of the function, and modify the code. Finally, wrap the device, simplying code structure.
+After completing the above two sets of programs, we will connect the physical object with the Raspberry Pi, test the implementation of the function, and modify the code. Finally, wrap the device, including LCD and buzzer, simplying code structure.
+## Idea of Main Function
+ 
+### Threads design
+Main function mainly creates four threads and performs corresponding tasks, and then waits for all threads to complete.
+* `std::thread t1(main_MPU6050);`Creates a new thread t1 and runs the main_MPU6050 function on this thread. When this thread is triggered, MPU6050 will send the real-time monitored data (processed acceleration rate and angular rate).
+* `std::thread t2(main_C25A); `Creates a new thread t2 and runs the main_C25A function on this thread. When this thread is triggered, pressure sensor module will send the real-time monitored data (processed voltage value and pressure value).
+* `std::thread t3([&](){ J.Receive_Send(); });` Creates a new thread t3 and runs Receive_Send method on this thread for judgment code. When this thread is triggered, will receive the real-time monitored data from sensors(processed acceleration rate, angular rate, voltage value, pressure value) and judge user postures according to the code, then send out posture change signal to response session. Here we adopt IPC communication method to send and receive data, we will discuss it later.
+* `std::thread t4([&](){ R.Read(); });` Creates a new thread t4 and runs Read method for response code on this thread. When this thread is triggered, receive the posture change signal from judgment session (SIT, STAND, FALL, RISE, LAY, SIT2LAY, STAND2SIT, STAND2LAY,). Then callback the buzzer and the function of the LCD to complete different responses conditionally.
 ## Judgment Section
+Then, create judgment session in the main function
 ## Response Section
 ## Communication
