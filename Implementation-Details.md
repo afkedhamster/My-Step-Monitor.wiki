@@ -42,9 +42,11 @@ Main function mainly creates four threads and performs corresponding tasks, and 
 * `std::thread t3([&](){ J.Receive_Send(); });` Creates a new thread t3 and runs Receive_Send method on this thread for judgment code. When this thread is triggered, will receive the real-time monitored data from sensors(processed acceleration rate, angular rate, voltage value, pressure value) and judge user postures according to the code, then send out posture change signal to response session. Here we adopt IPC communication method to send and receive data, we will discuss it later.
 * `std::thread t4([&](){ R.Read(); });` Creates a new thread t4 and runs Read method for response code on this thread. When this thread is triggered, receive the posture change signal from judgment session (SIT, STAND, FALL, RISE, LAY, SIT2LAY, STAND2SIT, STAND2LAY,). Then callback the buzzer and the function of the LCD to complete different responses conditionally.
 ### Callback Design
+
 ## Judgment Section
-Then, create judgment session in the main function
+Then, create judgment session in the main function, logic is discussed in the last session.
 ## Response Section
+Made up of buzzer and LCD to alarm and display, between them, we create virtual address for LCD.
 ## Communication
 * Create class called `IPC`, which is used for Inter-Process Communication (IPC). It uses the System V message queue, an inter-process communication mechanism in Unix and Unix-like systems such as Linux. It allow data to be passed between different processes through message queues.
 * Modify codes for MPU6050 and pressure sensor module to test, to realize this function, essentially reads a measurement from a device, sends the measurement to a message queue, and displays the measurement on the console. 
