@@ -31,15 +31,15 @@ This coordination realizes the functionality of continuous posture changing dete
 
 1. Monitoring Module:
 
-1) Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:\
-* Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.\
-* Acceleration Sensor: Tracks the body's acceleration in the x, y, and z directions.\
+* Six-Axis Sensor (MPU6050), positioned around the barycenter of the human body, the MPU6050 comprises:\
+Gyroscope: Monitors the body's angular velocity in the x, y, and z directions.\
+Acceleration Sensor: Tracks the body's acceleration in the x, y, and z directions.\
 output data including angular velocity and acceleration.\
 electrically connected to the transmission module, to transmit the angular velocity and acceleration data to the processing module in real time.
 
-2) Pressure Sensor, positioned at least on the soles of the human feet, the pressure sensor includes:\
-* C25A: Outputs an analog signal representing pressure.\
-* ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.\
+* Pressure Sensor, positioned at least on the soles of the human feet, the pressure sensor includes:\
+C25A: Outputs an analog signal representing pressure.\
+ADS1115: Analog-to-digital converter (ADC) that converts the analog signal to digital, producing a voltage proportional to the pressure.\
 The C25A is connected to ADS1115, while ADS1115 connected to the transmission module, to transmit the pressure data to the processing module in real time.
 
 2. Transmission Module:\
