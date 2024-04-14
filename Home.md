@@ -1,6 +1,8 @@
 # Welcome to the My-Step-Monitor Wiki!
 
 Here you can find our project description as well as guidance on setting up a 'MyStepMonitor' on your own Raspberry Pi! Have fun with the codes and sensors!
+## Product Logo
+![](https://img12.360buyimg.com/ddimg/jfs/t1/235743/32/15929/56156/661bf260Fd5f28037/0841e4a1a2b0e07e.jpg)
 
 ## Project Description
 
