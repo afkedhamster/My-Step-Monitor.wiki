@@ -16,6 +16,7 @@ As we discuss in the setting up session, we use PIGPIO library as WiringPI is ol
 ## Video of Final Product
 # Software Development
 The code of this project is structured, divided up in several classes, such as class buzzer, class MPU 6050, class LCD, class ADS1115, class IPC, class Threads_Response, class_posEstimation. Also, the processing of events is achieved by waking up threads, callbacks, signals and timers, realising its real-time function. 
+
 ## Signal Acquisition 
 Read data from MPU6050 and from the ADC module connected to pressure sensor. 
 * For MPU6050, it first initializes PIGPIO (a GPIO control library for Raspberry Pi), then initializes I2C communication and enables the MPU6050.
