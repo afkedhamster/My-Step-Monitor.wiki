@@ -8,10 +8,18 @@ unzip master.zip
 cd pigpio-master
 make
 sudo make install
-``` 
+```
+# Source Code Downloading 
 - Clone the My-Step-Monitor repository
 ```
-git clone 
+git clone https://github.com/afkedhamster/My-Step-Monitor
+```
+# Make & Have Fun
+- Change to the directory of the unzipped source code and run the following commands in Terminal:
+```
+sudo CMake CMakeLists.txt
+sudo make
+
 ```
 
  
