@@ -5,6 +5,8 @@ According to the World Health Organization (WHO), falling is one of the signific
 
 Furthermore, falls often lead to functional dependencies among the elderly population. The WHO Global Report on Falls Prevention in Older Age (2008) highlights that approximately 28–35% of individuals aged 65 and over experience falls each year, while this figure increases to 32–42% for those over 70 years of age. 
 
+If they miss the best time for treatment, it will cause immeasurable consequences, and even make them have a psychological shadow and never want to stand up again.
+
 
 # Introduction
 
