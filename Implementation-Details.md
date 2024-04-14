@@ -16,6 +16,8 @@ As we discuss in the setting up session, we use PIGPIO library as WiringPI is ol
 ## Video of Final Product
 # Software Development
 The code of this project is structured, divided up in several classes, such as class buzzer, class MPU 6050, class LCD, class ADS1115, class IPC, class Threads_Response, class_posEstimation. Also, the processing of events is achieved by waking up threads, callbacks, signals and timers, realising its real-time function. 
+
+## Class Diagram
 ![](https://img12.360buyimg.com/ddimg/jfs/t1/235644/38/16046/53153/661bd8cfF6a502999/f900283013fee4b2.jpg)
 
 ## Signal Acquisition 
