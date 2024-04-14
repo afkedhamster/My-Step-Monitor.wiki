@@ -34,7 +34,7 @@ After obtaining raw data from sensors, we need further process the data to be mo
 * For pressure sensor, from the output, we intend to observe both the pressure value and the voltage value. First, check whether the read data is greater than 32768 `ret0 = ret0 > 32768 ? 0 : ret0;`. If so, set the data to 0. This is because the ADS1115 is a 16-bit analog-to-digital converter, so its data range is -32768 to 32767. Next, convert the read data into voltage `double ret_v0 = (ret0*2.048)/32768;`. This is accomplished by multiplying the data by the voltage range (2.048V) and then dividing by 32768. This will give you a floating point number representing the voltage.
 
 After completing the above two sets of programs, we will connect the physical object with the Raspberry Pi, test the implementation of the function, and modify the code. Finally, wrap the device, including LCD and buzzer, simplying code structure.
-## Idea of Main Function
+## Idea of Main Structure
 Briefly, set up four threads, the first two of which call their corresponding main functions, are responsible for sensor readings and send signals to the message queue. The third is the verdict thread, which receives the message queue, makes a verdict according to the main program, and sends the numeric value. The fourth thread reads the value, calls the callback function, and responds.
 ### Threads Design
 In C++, multithreading allows concurrent execution of different parts of a program, making efficient use of the CPU. Threads are lightweight processes within a single process. 
